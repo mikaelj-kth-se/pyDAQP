@@ -45,6 +45,22 @@ def normalize_generic_trace(events: Iterable[Dict[str, Any]]) -> List[Normalized
     return [normalize_event_dict(ev) for ev in events]
 
 
+def align_observable_traces(
+    py_trace: Sequence[NormalizedEvent], daqp_trace: Sequence[NormalizedEvent]
+) -> Tuple[List[NormalizedEvent], List[NormalizedEvent]]:
+    """
+    Align traces to DAQP-observable events.
+
+    DAQP text traces may omit remove events; in that case, compare against
+    the Python sub-trace without remove actions.
+    """
+    py_out = list(py_trace)
+    daqp_out = list(daqp_trace)
+    if daqp_out and not any(ev.action == "remove" for ev in daqp_out):
+        py_out = [ev for ev in py_out if ev.action != "remove"]
+    return py_out, daqp_out
+
+
 def compare_normalized_traces(
     py_trace: Sequence[NormalizedEvent], daqp_trace: Sequence[NormalizedEvent]
 ) -> Dict[str, Any]:

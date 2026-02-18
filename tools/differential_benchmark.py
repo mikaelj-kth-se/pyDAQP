@@ -19,7 +19,12 @@ from pyactive_set import ActiveSetSolver, QPProblem, SolverOptions
 from pyactive_set.daqp_trace_adapter import read_daqp_trace
 from pyactive_set.differential import DiffThresholds, compare_case, parse_daqp_summary, rank_causes
 from pyactive_set.status import exit_to_status
-from pyactive_set.trace_compare import compare_normalized_traces, normalize_generic_trace, normalize_iteration_trace
+from pyactive_set.trace_compare import (
+    align_observable_traces,
+    compare_normalized_traces,
+    normalize_generic_trace,
+    normalize_iteration_trace,
+)
 
 
 def main() -> None:
@@ -81,7 +86,7 @@ def main() -> None:
 
     case_rows: List[Dict[str, Any]] = []
     for problem_path in problems:
-        case_name = problem_path.stem
+        case_name = case_id_for_path(problem_path)
         trace_path = logs_dir / f"{case_name}_daqp.txt"
         summary_path = logs_dir / f"{case_name}_summary.txt"
 
@@ -149,10 +154,7 @@ def main() -> None:
             daqp_events = read_daqp_trace(trace_path)
             py_norm = normalize_iteration_trace(py_result["result"].trace)
             daqp_norm = normalize_generic_trace(daqp_events)
-            # Upstream DAQP text traces usually omit remove events. When absent on
-            # the DAQP side, compare against the DAQP-observable Python sub-trace.
-            if daqp_norm and not any(ev.action == "remove" for ev in daqp_norm):
-                py_norm = [ev for ev in py_norm if ev.action != "remove"]
+            py_norm, daqp_norm = align_observable_traces(py_norm, daqp_norm)
             trace_cmp = compare_normalized_traces(
                 py_norm,
                 daqp_norm,
@@ -258,6 +260,12 @@ def run_python_case(problem_path: Path) -> Dict[str, Any]:
     options.enable_trace = True
     result = ActiveSetSolver(options=options).solve(problem, x0=x0, ws0=ws0)
     return {"result": result}
+
+
+def case_id_for_path(problem_path: Path) -> str:
+    rel = problem_path.resolve().relative_to(REPO_ROOT.resolve())
+    stemmed = rel.with_suffix("")
+    return "__".join(stemmed.parts)
 
 
 def parse_problem_file(

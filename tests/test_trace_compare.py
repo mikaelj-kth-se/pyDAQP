@@ -1,6 +1,7 @@
 import unittest
 
 from pyactive_set.trace_compare import (
+    align_observable_traces,
     compare_normalized_traces,
     normalize_generic_trace,
     normalize_iteration_trace,
@@ -49,6 +50,24 @@ class TraceCompareTests(unittest.TestCase):
         self.assertEqual(cmp["prefix_match"], 1)
         self.assertEqual(cmp["indexed_match"], 1)
         self.assertGreater(len(cmp["mismatches"]), 0)
+
+    def test_align_observable_traces_filters_python_remove_when_daqp_has_no_remove(self) -> None:
+        py = normalize_generic_trace(
+            [
+                {"action": "add", "mode": "regular", "added_constraint": 1, "n_active": 1},
+                {"action": "remove", "mode": "singular", "removed_constraint": 1, "n_active": 0},
+                {"action": "optimal", "mode": "regular", "n_active": 0},
+            ]
+        )
+        daqp = normalize_generic_trace(
+            [
+                {"action": "add", "mode": "regular", "added_constraint": 1, "n_active": 1},
+                {"action": "optimal", "mode": "regular", "n_active": 0},
+            ]
+        )
+        py_aligned, daqp_aligned = align_observable_traces(py, daqp)
+        self.assertEqual([ev.action for ev in py_aligned], ["add", "optimal"])
+        self.assertEqual([ev.action for ev in daqp_aligned], ["add", "optimal"])
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from pyactive_set import ActiveSetSolver, QPProblem, SolverOptions
-from pyactive_set import EXIT_ITERLIMIT, EXIT_OPTIMAL
+from pyactive_set import EXIT_ITERLIMIT, EXIT_NONCONVEX, EXIT_OPTIMAL
 
 
 class SolverRegressionTests(unittest.TestCase):
@@ -111,6 +111,14 @@ class SolverRegressionTests(unittest.TestCase):
         self.assertGreaterEqual(len(add_events), 1)
         # In transformed order, simple upper row is created before general upper row.
         self.assertEqual(add_events[0].added_constraint, 0)
+
+    def test_singular_hessian_reports_nonconvex_like_daqp(self) -> None:
+        H = np.zeros((1, 1))
+        f = np.array([0.0])
+        qp = QPProblem(H=H, f=f)
+        res = ActiveSetSolver().solve(qp)
+        self.assertEqual(res.status, "nonconvex")
+        self.assertEqual(res.exit_flag, EXIT_NONCONVEX)
 
 
 if __name__ == "__main__":
