@@ -1,0 +1,81 @@
+{
+  "name": "daqp_ns_3d_eq_mix",
+  "problem": {
+    "H": [
+      [
+        1.0,
+        0.999,
+        0.0
+      ],
+      [
+        0.999,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.001
+      ]
+    ],
+    "f": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "A": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "blower": [
+      1.0,
+      -1e+20,
+      -1.0
+    ],
+    "bupper": [
+      1.0,
+      1.000001,
+      1.0
+    ],
+    "x0": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "x0": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ws0": null,
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 1,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 1
+      }
+    ]
+  }
+}

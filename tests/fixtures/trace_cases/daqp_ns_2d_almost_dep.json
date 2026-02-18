@@ -1,0 +1,58 @@
+{
+  "name": "daqp_ns_2d_almost_dep",
+  "problem": {
+    "H": [
+      [
+        1.0,
+        0.999999
+      ],
+      [
+        0.999999,
+        1.0
+      ]
+    ],
+    "f": [
+      0.0,
+      0.0
+    ],
+    "A": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.000001
+      ]
+    ],
+    "b": [
+      1.0,
+      1.000001
+    ],
+    "x0": [
+      0.0,
+      0.0
+    ]
+  },
+  "x0": [
+    0.0,
+    0.0
+  ],
+  "ws0": null,
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 1,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 0
+      }
+    ]
+  }
+}

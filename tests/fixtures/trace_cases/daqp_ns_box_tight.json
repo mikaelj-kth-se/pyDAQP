@@ -1,0 +1,78 @@
+{
+  "name": "daqp_ns_box_tight",
+  "problem": {
+    "H": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1e-06,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1e-06
+      ]
+    ],
+    "f": [
+      -1.0,
+      -0.0001,
+      0.0002
+    ],
+    "xlower": [
+      0.0,
+      -0.001,
+      -0.001
+    ],
+    "xupper": [
+      1.0,
+      0.001,
+      0.001
+    ],
+    "x0": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "x0": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ws0": null,
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 3,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "add",
+        "mode": "regular",
+        "added_constraint": 2,
+        "removed_constraint": null,
+        "n_active": 1
+      },
+      {
+        "action": "add",
+        "mode": "regular",
+        "added_constraint": 1,
+        "removed_constraint": null,
+        "n_active": 2
+      },
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "daqp_cycle_2d_corner",
+  "problem": {
+    "H": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "f": [
+      -1.2,
+      -1.2
+    ],
+    "A": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "blower": [
+      0.0,
+      0.0,
+      -1e+20
+    ],
+    "bupper": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "x0": [
+      0.0,
+      0.0
+    ]
+  },
+  "x0": [
+    0.0,
+    0.0
+  ],
+  "ws0": null,
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 2,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "add",
+        "mode": "regular",
+        "added_constraint": 2,
+        "removed_constraint": null,
+        "n_active": 1
+      },
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 1
+      }
+    ]
+  }
+}

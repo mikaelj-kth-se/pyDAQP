@@ -1,0 +1,56 @@
+{
+  "name": "daqp_ws0_remove",
+  "problem": {
+    "H": [
+      [
+        1.0
+      ]
+    ],
+    "f": [
+      -1.0
+    ],
+    "A": [
+      [
+        1.0
+      ]
+    ],
+    "blower": [
+      0.0
+    ],
+    "x0": [
+      0.0
+    ],
+    "ws0": [
+      0
+    ]
+  },
+  "x0": [
+    0.0
+  ],
+  "ws0": [
+    0
+  ],
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 2,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "remove",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": 0,
+        "n_active": 0
+      },
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 0
+      }
+    ]
+  }
+}

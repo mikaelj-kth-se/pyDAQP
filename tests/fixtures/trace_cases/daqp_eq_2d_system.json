@@ -1,0 +1,62 @@
+{
+  "name": "daqp_eq_2d_system",
+  "problem": {
+    "H": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "f": [
+      0.0,
+      0.0
+    ],
+    "A": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0
+      ]
+    ],
+    "blower": [
+      1.0,
+      0.0
+    ],
+    "bupper": [
+      1.0,
+      0.0
+    ],
+    "x0": [
+      0.0,
+      0.0
+    ]
+  },
+  "x0": [
+    0.0,
+    0.0
+  ],
+  "ws0": null,
+  "expected": {
+    "status": "optimal",
+    "exit_flag": 1,
+    "min_prefix_match": 1,
+    "min_sequence_ratio": 1.0,
+    "ignore_ids": false,
+    "trace": [
+      {
+        "action": "optimal",
+        "mode": "regular",
+        "added_constraint": null,
+        "removed_constraint": null,
+        "n_active": 2
+      }
+    ]
+  }
+}
