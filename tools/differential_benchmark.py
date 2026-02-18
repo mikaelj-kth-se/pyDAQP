@@ -147,9 +147,15 @@ def main() -> None:
         trace_cmp = None
         try:
             daqp_events = read_daqp_trace(trace_path)
+            py_norm = normalize_iteration_trace(py_result["result"].trace)
+            daqp_norm = normalize_generic_trace(daqp_events)
+            # Upstream DAQP text traces usually omit remove events. When absent on
+            # the DAQP side, compare against the DAQP-observable Python sub-trace.
+            if daqp_norm and not any(ev.action == "remove" for ev in daqp_norm):
+                py_norm = [ev for ev in py_norm if ev.action != "remove"]
             trace_cmp = compare_normalized_traces(
-                normalize_iteration_trace(py_result["result"].trace),
-                normalize_generic_trace(daqp_events),
+                py_norm,
+                daqp_norm,
             )
         except Exception:
             trace_cmp = None

@@ -52,9 +52,11 @@ print(result.x, result.status)
 ## Parity Assumptions
 
 - Parity target is DAQP-equivalent active-set logic and heuristics, not bitwise-identical floating-point arithmetic.
+- Solver behavior matches DAQP's strict convexity requirement: if `H + eps_prox I` is not positive definite, status is `nonconvex` (`exit_flag=-5`).
 - Differential comparisons are strict by default (`exit_flag`, objective, `x`, multipliers, and trace metrics).
 - Degeneracy-aware mode is enabled per case when `cond(H) > 1e12` in `tools/differential_benchmark.py`.
 - In degeneracy-aware mode, primal representative mismatches (`x` and objective) are allowed; status, dual behavior, and trajectory parity remain required.
+- DAQP text traces often omit remove events; differential benchmarking compares against the DAQP-observable Python sub-trace in that case.
 - Latest matrix run and residual-risk notes: `PARITY_RISK_SUMMARY.md`.
 
 ## Trajectory Comparison

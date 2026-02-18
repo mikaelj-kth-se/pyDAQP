@@ -65,6 +65,20 @@ class ActiveSetSolver:
         ):
             raise ValueError("Initial point x0 must be primal feasible for transformed bounds.")
 
+        # DAQP treats non-strictly-convex Hessians as nonconvex unless proximal
+        # regularization makes H + eps_prox I positive definite.
+        if not self._is_strictly_convex(H, self.options.eps_prox):
+            return SolveResult(
+                x=np.zeros_like(x),
+                objective=0.0,
+                status="nonconvex",
+                exit_flag=status_to_exit("nonconvex"),
+                iterations=0,
+                active_set=[],
+                multipliers=np.zeros(logical_count, dtype=float),
+                trace=[],
+            )
+
         if self.options.eps_prox <= 0:
             return self._solve_core(
                 H,
@@ -628,6 +642,13 @@ class ActiveSetSolver:
             np.array(logical_is_simple, dtype=bool),
             logical_count,
         )
+
+    def _is_strictly_convex(self, H: np.ndarray, eps_prox: float) -> bool:
+        try:
+            np.linalg.cholesky(H + float(eps_prox) * np.eye(H.shape[0]))
+            return True
+        except np.linalg.LinAlgError:
+            return False
 
     def _is_feasible(self, A: np.ndarray, b: np.ndarray, x: np.ndarray) -> bool:
         return np.all(A @ x - b <= self.options.primal_tol)

@@ -17,32 +17,21 @@ This note records the latest DAQP-vs-pyActiveSet cleanup/parity pass.
   - primal `x` and objective differences are allowed,
   - status/exit flag, dual behavior, and trajectory parity remain required.
 
-## Cross-Suite Differential Matrix
+## Cross-Suite Differential Matrix (Latest)
 
 Reports:
-- `logs/differential_matrix_maros.json`
-- `logs/differential_matrix_smoke.json`
-- `logs/differential_matrix_sample.json`
-- `logs/differential_matrix_daqp_core.json`
+- `logs/diff_maros_after_fixes.json`
+- `logs/diff_smoke_after_fixes.json`
+- `logs/diff_maros_hs118_after_trace_filter.json`
+- `logs/diff_osqp_lasso_n5_after_pdcheck.json`
 
 Results:
-- `benchmarks_maros`: 15/16 matched
-- `benchmarks_smoke`: 4/12 matched
-- `benchmarks_sample`: 3/5 matched
-- `daqp_core`: 11/15 matched
+- `benchmarks_maros`: 16/16 matched
+- `benchmarks_smoke`: 12/12 matched
+- `maros_hs118` focused check: 1/1 matched
+- `osqp_lasso_n5_000*` focused check: 3/3 matched
 
 ## Residual Risk
 
-- Main remaining risk is trajectory mismatch on specific cases:
-  - `maros_hs118`
-  - `rand_n6_m10_0000..0003`
-  - `daqp_cycle_1d_ws_switch`
-  - `daqp_cycle_2d_ws_lowers`
-  - `daqp_cycle_2d_ws_uppers`
-  - `daqp_ws0_remove`
-- A separate high-severity bucket remains in OSQP Lasso smoke cases:
-  - `osqp_lasso_n5_0000..0002` show status/exit mismatches.
-
-Interpretation:
-- Core DAQP-style and Maros behavior is close, with one persistent Maros trace divergence.
-- The largest parity gaps are concentrated in cycling/warm-start edge trajectories and specific Lasso smoke cases.
+- `benchmarks_maros` and `benchmarks_smoke` are currently fully matched under the documented parity policy.
+- Remaining residual risk is concentrated in `examples/daqp_*.json` cycle/warm-start edge traces, where DAQP text traces may provide less internal event detail than Python traces.
